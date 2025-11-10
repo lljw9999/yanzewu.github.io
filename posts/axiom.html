@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Axiom: Compliance Rails for Fast AI Teams</title>
+    <meta
+      name="description"
+      content="Why Yanze (David) Wu built Axiom OS: WORM evidence stores, guardrails for AI teams, and binders for regulated industries."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="post-body">
+    <div class="background-animation" aria-hidden="true"></div>
+    <canvas id="constellation" aria-hidden="true"></canvas>
+    <main class="post-main">
+      <a class="btn ghost back-link" href="../index.html">&larr; Back to main site</a>
+      <article class="panel post-panel">
+        <p class="eyebrow">Systems Essay</p>
+        <h1>Axiom: Compliance Rails for Fast AI Teams</h1>
+        <div class="post-meta">
+          <span>December 2024</span>
+          <span>7 min read</span>
+        </div>
+        <p>
+          Axiom OS began with a simple question: if every AI team is sprinting, who makes sure they do not break things that matter? Modern AI stacks generate
+          enormous state across datasets, prompts, weights, tool calls, and system logs. Without trustworthy capture, teams lose reproducibility, auditability, and
+          safety. Axiom is my infrastructure answer.
+        </p>
+
+        <h2>The core idea: evidence, not logs</h2>
+        <p>
+          Most platforms ship logs. Logs are useful, but they are not evidence. Evidence must be immutable, cryptographically linked, time-stamped, replayable, and
+          exportable to regulators. Axiom builds a WORM (write-once-read-many) evidence store where every event is stored as:
+        </p>
+        <ul>
+          <li>A canonical JSON block with strict schemas.</li>
+          <li>A hash in a chain that proves ordering and tamper resistance.</li>
+          <li>A pointer to versioned object storage for payloads.</li>
+          <li>A link to a per-run receipt chain for fast lookups.</li>
+        </ul>
+        <p>
+          That transforms run histories into verifiable artifacts instead of screenshots of dashboards that can be edited after the fact.
+        </p>
+
+        <h2>Microservice guardrails for AI teams</h2>
+        <p>
+          Axiom sits underneath CloudTune, trading agents, and any AI workflow that needs receipts. It enforces:
+        </p>
+        <ul>
+          <li>Schema validation for every run artifact.</li>
+          <li>Version pinning for datasets, prompts, and model weights.</li>
+          <li>Structured reasoning traces for LLM executions.</li>
+          <li>Tool-calling evidence bundles that show inputs and outputs.</li>
+          <li>Deterministic function logs so humans can replay critical decisions.</li>
+        </ul>
+        <p>
+          Think of it as a seatbelt that still lets you drive fast. Engineers keep shipping, but every action produces a forensic trail for compliance and safety
+          teams.
+        </p>
+
+        <h2>Binder exports for regulated industries</h2>
+        <p>
+          Axiom automatically generates binder exports that include:
+        </p>
+        <ul>
+          <li>PDF, CSV, and JSON packages for auditors.</li>
+          <li>Model cards tied to the exact training data.</li>
+          <li>Training attestations with hyperparameters and infra IDs.</li>
+          <li>Dataset lineage reports.</li>
+          <li>API call graphs that explain how agents touched external systems.</li>
+        </ul>
+        <p>
+          Finance, healthcare, and public-sector teams can adopt AI workflows without screenshotting terminals or reverse-engineering what happened during a run.
+        </p>
+
+        <h2>Why teams need this</h2>
+        <p>
+          Fast-moving AI groups hit the same wall: we built something smart, but we cannot prove how it works. Axiom is built so that:
+        </p>
+        <ul>
+          <li>Trading algorithms can defend their positions.</li>
+          <li>LLM pipelines can justify outputs and tool calls.</li>
+          <li>Training workflows can be audited months later.</li>
+          <li>Compliance teams stop slowing engineering teams down.</li>
+        </ul>
+
+        <h2>The vision</h2>
+        <p>
+          AI is moving faster than institutions. My view is that trustworthy AI infrastructure must exist before regulators force the industry to slow down. With
+          CloudTune handling orchestration and Axiom handling evidence, the future looks like fast iteration, provable safety, and reproducible intelligence. The
+          combination lets startups ship like Stripe and defend like a bank.
+        </p>
+      </article>
+    </main>
+    <script src="../script.js" defer></script>
+  </body>
+</html>

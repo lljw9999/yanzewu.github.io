@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CloudTune: Distributed GPU Broker Playbook</title>
+    <meta
+      name="description"
+      content="Inside the CloudTune GPU broker built by Yanze (David) Wu: Terraform modules, FastAPI schedulers, LoRA safeguards, and observability."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="post-body">
+    <div class="background-animation" aria-hidden="true"></div>
+    <canvas id="constellation" aria-hidden="true"></canvas>
+    <main class="post-main">
+      <a class="btn ghost back-link" href="../index.html">&larr; Back to main site</a>
+      <article class="panel post-panel">
+        <p class="eyebrow">CloudTune Build Log</p>
+        <h1>CloudTune: Distributed GPU Broker Playbook</h1>
+        <div class="post-meta">
+          <span>January 2025</span>
+          <span>8 min read</span>
+        </div>
+        <p>
+          When I started CloudTune, I did not want another model-training dashboard. I wanted the missing piece of the LLM stack: a one-click GPU broker that can
+          fine-tune, serve, and attest runs across AWS, GCP, and Azure with the rigor that regulated industries expect. The hard part was never GPUs themselves;
+          it was the volatility of spot markets that behave more like high-frequency trading venues than cloud APIs.
+        </p>
+        <p>
+          CloudTune is engineered for survival under volatility. Everything in the platform, from Terraform modules to LoRA checkpoints, assumes GPUs can vanish and
+          budgets can spike mid-run. That forced me to design the system like a resilient market infrastructure, not a single-cloud script.
+        </p>
+
+        <h2>Terraform modules that respect reality</h2>
+        <p>
+          Most IaC GPU templates assume capacity is stable. CloudTune ships three Terraform modules (AWS, GCP, Azure) that expose a GPU bidder with safeguards:
+        </p>
+        <ul>
+          <li>Attempt spot capacity, then fall back to on-demand when supply collapses.</li>
+          <li>Maintain rolling checkpoints so preemptions cost minutes, not hours.</li>
+          <li>Record provenance for each run so receipts stay audit-ready.</li>
+        </ul>
+        <p>
+          With this layer, the platform can slide workloads from AWS when H100 pools disappear to GCP or Azure when prices reset. Every allocation event is logged
+          and signed so downstream compliance tooling (Axiom OS) can prove where training actually happened.
+        </p>
+
+        <h2>FastAPI scheduler as a market-aware broker</h2>
+        <p>
+          The CloudTune control plane is a FastAPI service that behaves like a lightweight matching engine. Incoming jobs are normalized into a schema containing:
+        </p>
+        <ul>
+          <li>Model family and LoRA/QLoRA parameters.</li>
+          <li>Training window, expected runtime, and budget ceiling.</li>
+          <li>Urgency class, dataset lineage, and required receipts.</li>
+        </ul>
+        <p>
+          The scheduler selects the cheapest GPU that satisfies both SLA and evidence requirements. Training is never fire-and-forget. Each run produces a
+          cryptographically linked bundle (via Axiom) proving the dataset, recipe, container hash, GPU topology, and final checkpoints. That is how CloudTune earns
+          trust with enterprises that refuse to adopt black-box tooling.
+        </p>
+
+        <h2>LoRA / QLoRA that does not fall apart under preemption</h2>
+        <p>
+          LoRA is light, but QLoRA with 4 and 8 bit quantization can crumble when a GPU is reclaimed. We kept runs stable with:
+        </p>
+        <ul>
+          <li>Shadow checkpoints every 300 to 500 steps.</li>
+          <li>Delta-only replays that restore gradients without resetting the world.</li>
+          <li>KV cache pruning ahead of recomputation cycles.</li>
+        </ul>
+        <p>
+          Together these techniques trim fine-tuning cost by roughly 20 to 35 percent across 7B to 13B families while staying resilient to cloud turbulence.
+        </p>
+
+        <h2>Observability as a first-class citizen</h2>
+        <p>
+          CloudTune ships with Prometheus, Grafana, and OpenTelemetry from day one. Prometheus scrapes the broker, trainers, and GPUs. Grafana highlights real-time
+          burn, throughput, and failure domains. OpenTelemetry traces cross-cloud scheduling decisions, and all request-scoped logs are compressed to S3 for audit
+          trails. The observability stack powers a "time-to-receipt" metric that measures how quickly a user request moves from run -> train -> validate -> receipt.
+        </p>
+        <p>
+          Inference receipts stay under 60 seconds. Training receipts consume less than 5 percent of total wall-clock runtime. Those guarantees let founders and
+          researchers operate CloudTune in production without losing visibility.
+        </p>
+
+        <h2>Lessons learned</h2>
+        <p>LLM infrastructure teams ultimately face two options:</p>
+        <ul>
+          <li>Move fast and pray the GPUs never fail.</li>
+          <li>Design for the chaotic physics of GPU markets.</li>
+        </ul>
+        <p>
+          CloudTune chooses the second. The mission is simple: let anyone fine-tune and serve LLMs with reliability, reproducibility, and compliance baked into the
+          workflow. GPUs are only the beginning; the same playbook can manage inference clusters, evaluation fleets, and agentic pipelines that demand receipts.
+        </p>
+      </article>
+    </main>
+    <script src="../script.js" defer></script>
+  </body>
+</html>

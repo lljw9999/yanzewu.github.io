@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Realtime Trading Engine Architecture Notes</title>
+    <meta
+      name="description"
+      content="Architecture notes for Yanze (David) Wu's trading engine: high-frequency data feeds, hybrid alpha, execution controls, and compliance logging."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="post-body">
+    <div class="background-animation" aria-hidden="true"></div>
+    <canvas id="constellation" aria-hidden="true"></canvas>
+    <main class="post-main">
+      <a class="btn ghost back-link" href="../index.html">&larr; Back to main site</a>
+      <article class="panel post-panel">
+        <p class="eyebrow">Research Note</p>
+        <h1>Realtime Trading Engine Architecture Notes</h1>
+        <div class="post-meta">
+          <span>October 2024</span>
+          <span>6 min read</span>
+        </div>
+        <p>
+          This system started as a simple Coinbase WebSocket listener. It grew into a multi-layered real-time engine with quantitative signals, reinforcement
+          learning agents, compliance logging, and human-in-the-loop controls. Below is the architecture breakdown that keeps it stable and explainable.
+        </p>
+
+        <h2>Data layer: high-frequency market streams</h2>
+        <p>The engine ingests real-time data from:</p>
+        <ul>
+          <li>Coinbase WebSockets for crypto spot markets.</li>
+          <li>Binance level two order books for depth and imbalance.</li>
+          <li>Alpaca equities feeds for US markets.</li>
+        </ul>
+        <p>
+          Every message is normalized into a compact event structure that tracks timestamp, best bid and ask, microprice, order book deltas, spread, depth, and
+          recent volatility. That stream powers both classical features and RL policies.
+        </p>
+
+        <h2>Alpha layer: hybrid modeling</h2>
+        <p>The engine blends three categories of signals:</p>
+        <ol>
+          <li>
+            <strong>Order-book pressure models</strong>
+            <ul>
+              <li>Imbalance between bid and ask ladder.</li>
+              <li>Pressure ratios on short windows.</li>
+              <li>Delta-volume anomalies around large players.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Mean-reversion and trend models</strong>
+            <ul>
+              <li>EMA crossovers.</li>
+              <li>Breakout detectors.</li>
+              <li>Volatility buckets that throttle exposure.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Reinforcement learning (SAC and PPO)</strong>
+            <ul>
+              <li>Reward shaping on PnL and drawdown.</li>
+              <li>Risk-penalized actions that respect exposure caps.</li>
+              <li>Entropy-controlled exploration to avoid overfitting.</li>
+            </ul>
+          </li>
+        </ol>
+        <p>
+          Signals are aggregated into a probability of upward or downward movement. The hybrid stack lets me mix interpretable models with agents that can exploit
+          microstructure patterns humans miss.
+        </p>
+
+        <h2>Execution layer: stability above all</h2>
+        <p>
+          The execution engine handles the position lifecycle, slippage control, kill switches, maximum loss thresholds, and FIFO tax lots. A queue-based
+          architecture serializes actions so that rapid market updates never cause race conditions. Safety-first execution is the only way to let new alpha ideas
+          ship without nuking capital.
+        </p>
+
+        <h2>Observability layer</h2>
+        <p>
+          Real-time metrics stream into Grafana: PnL curves, exposure, rolling volatility, Sharpe-like signal quality, RL agent entropy, and system latency.
+          Observability transforms the engine from a black box into a teaching tool that new collaborators can understand.
+        </p>
+
+        <h2>Compliance layer (powered by Axiom OS)</h2>
+        <p>Every trade generates:</p>
+        <ul>
+          <li>An immutable decision record.</li>
+          <li>A full state snapshot for replay.</li>
+          <li>A reasoning trace for RL agents.</li>
+          <li>Dataset and model versions tied to the action.</li>
+        </ul>
+        <p>
+          That produces audit-grade trading logs that most student-built systems never attempt. It also means I can explain trades to mentors or regulators without
+          digging through ad hoc notebooks.
+        </p>
+
+        <h2>Where it all leads</h2>
+        <p>
+          This engine is not about predicting markets perfectly. It is about building infrastructure that reacts quickly, fails safely, logs cleanly, and becomes a
+          foundation for more advanced modeling. If CloudTune is my contribution to LLM infrastructure, this engine is my contribution to real-time systems.
+        </p>
+      </article>
+    </main>
+    <script src="../script.js" defer></script>
+  </body>
+</html>

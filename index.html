@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Personal website for Yanze (David) Wu &mdash; NYU CS, AI/ML, CloudTune, Axiom, algorithmic trading." />
+    <title>Yanze (David) Wu &mdash; Builder of AI Systems</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-animation" aria-hidden="true"></div>
+    <canvas id="constellation" aria-hidden="true"></canvas>
+
+    <header class="hero" id="top">
+      <nav class="nav" aria-label="Primary">
+        <a class="logo" href="#top">YW</a>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Builds</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a class="nav-cta" href="#contact">Let's Build</a>
+      </nav>
+
+      <section class="hero-content" role="region" aria-labelledby="intro-heading">
+        <div class="hero-text">
+          <p class="eyebrow">Backend platform engineer &middot; founder &middot; researcher</p>
+          <h1 id="intro-heading">Yanze (David) Wu</h1>
+          <p class="tagline">Shipping multi-cloud AI infrastructure, wireless systems, and algorithmic trading engines.</p>
+          <p class="sub-tagline">NYU CS + Math &middot; CloudTune &amp; Axiom founder &middot; Agentic AI &middot; wireless propagation &middot; quant platforms</p>
+          <p class="availability">Active with NYU Wireless + VIP teams &mdash; targeting Summer 2026 ML / systems internships.</p>
+          <div class="cta-group">
+            <a class="btn primary" href="Yanze(David)Wu_Resume.pdf" target="_blank" rel="noreferrer">View Resume</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/yanzewu" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="btn ghost" href="https://github.com/lljw9999" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-label">Email</span>
+              <a href="mailto:yw7566@nyu.edu">yw7566@nyu.edu</a>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Based in</span>
+              <span>New York, NY &middot; CN/US mobility</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Currently</span>
+              <span>NYU Wireless research &middot; CloudTune and Axiom build cycles</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="orb"></div>
+          <div class="orb"></div>
+          <div class="floating-card">
+            <p>CloudTune GPU Orchestrator</p>
+            <span>20-35% cheaper fine-tuning &middot; Multi-cloud &middot; LoRA/QLoRA</span>
+          </div>
+          <div class="floating-card">
+            <p>Axiom Data Rights OS</p>
+            <span>WORM logs &middot; Audit binders &middot; AI compliance rails</span>
+          </div>
+          <div class="floating-card">
+            <p>Realtime Trading Engine</p>
+            <span>Coinbase order book &middot; SAC + RL &middot; Grafana observability</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero-stats" aria-label="Impact highlights">
+        <article class="stat-card">
+          <p class="stat">35<sup>%</sup></p>
+          <p class="label">Fine-tuning cost reduction with CloudTune</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat">150<span>GB</span></p>
+          <p class="label">FR3 waveforms curated for NYU Wireless</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat">4</p>
+          <p class="label">Founder-led ventures shipped (ChessBet, Certify, LabScoutr, RevSplit)</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat">160<span>+</span></p>
+          <p class="label">NYU students mentored across ECE-1002 labs</p>
+        </article>
+      </section>
+    </header>
+
+    <main>
+      <section id="about" class="panel">
+        <div class="panel-heading">
+          <p class="eyebrow">About</p>
+          <h2>Systems-minded founder energy</h2>
+        </div>
+        <div class="about-grid">
+          <p>
+            I am a New York University CS + Math student obsessed with the infrastructure layer: I build multi-cloud GPU brokers, agentic AI backends, compliance-grade
+            audit systems, wireless measurement pipelines, and trading engines that can survive production constraints. My week is split across NYU Wireless research,
+            Vertically Integrated Projects, and founder sprints for CloudTune, Axiom, and a few venture experiments.
+          </p>
+          <p>
+            Tooling sweet spot: <strong>Python &middot; FastAPI &middot; Go &middot; Java &middot; Terraform &middot; AWS/GCP/Azure &middot; Docker/Kubernetes &middot; Redis/PostgreSQL/MySQL &middot; PyTorch/CUDA</strong> plus
+            COLMAP/Open3D, NYUSIM/NYURay, and Grafana/Prometheus observability. I like to prove ideas with research rigor, then wrap them in an ops-friendly platform.
+          </p>
+          <ul class="about-list">
+            <li>Multi-cloud orchestration + GPU scheduling (CloudTune)</li>
+            <li>Agentic AI backends with receipts &amp; policy rails (Axiom)</li>
+            <li>3D environment + FR3 datasets for wireless research (NYU Wireless)</li>
+            <li>Compliance-ready logging + quant infrastructure (algo trading + RevSplit)</li>
+            <li>Productized student ventures (ChessBet, Certify, LabScoutr)</li>
+          </ul>
+          <div class="pill-grid">
+            <span>NYU CAS &middot; CS major &middot; Math minor</span>
+            <span>NYU Wireless &middot; Prof. Ted Rappaport &amp; Prof. David Fouhey</span>
+            <span>VIP AI in Education &middot; OptiReality</span>
+            <span>Greene &amp; SIM supercomputing</span>
+            <span>CloudTune founder</span>
+            <span>Axiom co-builder</span>
+            <span>Think Do Thrive grant recipient</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="panel">
+        <div class="panel-heading">
+          <p class="eyebrow">Flagship Builds</p>
+          <h2>Products that feel like startups</h2>
+        </div>
+        <div class="project-grid">
+          <article class="project-card" data-tilt>
+            <div class="project-meta">
+              <span class="tag">CloudTune</span>
+              <span>2025 &middot; NYU / NYC</span>
+            </div>
+            <h3>CloudTune &mdash; No-code multi-cloud LLM platform</h3>
+            <p>
+              One-click GPU broker for LoRA/QLoRA fine-tuning. Terraform-driven orchestration across AWS, GCP, Azure Container Apps, and Lambda Labs with autoscaling FastAPI services.
+              Built dataset ingestion UI, TensorBoard streaming, artifact receipts, and full-stack observability (Prometheus/Grafana + traces) that cuts MTTR dramatically.
+            </p>
+            <ul>
+              <li>20-35% cheaper fine-tuning via quant-aware training, KV cache pruning, and spot scheduling.</li>
+              <li>GPU-aware scheduler, receipt ledger, and cost attribution for every training run.</li>
+              <li>Front-end: React + Tailwind dashboard for uploads, receipts, and live metrics.</li>
+            </ul>
+            <a class="btn inline" href="https://cloudtune-22cf5.web.app" target="_blank" rel="noreferrer">Launch demo</a>
+          </article>
+
+          <article class="project-card" data-tilt>
+            <div class="project-meta">
+              <span class="tag">Axiom Data Rights OS</span>
+              <span>2024 &middot; Founder</span>
+            </div>
+            <h3>Axiom &mdash; AI compliance &amp; audit microservices</h3>
+            <p>
+              Compliance OS for AI and trading teams: WORM log writer, notarized receipts, binder generation, and policy-as-code guardrails. Architected as a mesh of Go / FastAPI services with Redis streams
+              and PostgreSQL event sourcing.
+            </p>
+            <ul>
+              <li>Real-time policy evaluation + SOC2-lite evidence graph across cloud regions.</li>
+              <li>Auto-generated audit binders, lineage explorer, and integration with Cloudflare Workers.</li>
+              <li>Used by early fintech teams to satisfy SEC/FINRA retention expectations.</li>
+            </ul>
+          </article>
+
+          <article class="project-card" data-tilt>
+            <div class="project-meta">
+              <span class="tag">Algo Trading</span>
+              <span>2023-2024</span>
+            </div>
+            <h3>Multi-layer crypto &amp; equities algorithmic trading engine</h3>
+            <p>
+              Low-latency ingestion from Coinbase WebSockets, real-time order book pressure modeling, and RL alpha strategies (SAC + PPO) running on NYU Greene. Deployed Grafana dashboards for risk,
+              plus backtest harness with Hydra configs and vectorized simulations.
+            </p>
+            <ul>
+              <li>Live state machine coordinating execution, hedging, and kill switches with 99.9% uptime.</li>
+              <li>Feature store backed by Redis + DuckDB for microstructure signals and synthetic data.</li>
+              <li>Latency-optimized Python/C++ stack with CUDA kernels for heavy analytics.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="ventures" class="panel">
+        <div class="panel-heading">
+          <p class="eyebrow">Ventures</p>
+          <h2>Experiments with founder-market fit</h2>
+        </div>
+        <div class="project-grid">
+          <article class="project-card" data-tilt>
+            <div class="project-meta">
+              <span class="tag">ChessBet</span>
+              <span>Co-founder</span>
+            </div>
+            <h3>Peer-to-peer wagering for online chess</h3>
+            <p>A YC-style MVP that lets verified Chess.com / Lichess players spin up real-time wagers backed by an escrow wallet and instant dispute tooling.</p>
+            <ul>
+              <li>Anti-cheat layer that inspects PGN streams + engine drift.</li>
+              <li>FastAPI + WebSockets backend with event-driven payouts.</li>
+              <li>ELO-aware matchmaking plus compliance checks per match.</li>
+            </ul>
+          </article>
+
+          <article class="project-card" data-tilt>
+            <div class="project-meta">
+              <span class="tag">Certify</span>
+              <span>Co-founder</span>
+            </div>
+            <h3>Searchable certification intelligence</h3>
+            <p>Ranked catalog of CS, finance, and cybersecurity certifications so students can compare difficulty, cost, and study paths like a college-search portal.</p>
+            <ul>
+              <li>Elastic-style search with filters for modality, provider, and stack.</li>
+              <li>Difficulty tiers, salary lift data, and curated prep tracks.</li>
+              <li>SEO-first content engine for organic growth.</li>
+            </ul>
+          </article>
+
+          <article class="project-card" data-tilt>
+            <div class="project-meta">
+              <span class="tag">LabScoutr</span>
+              <span>Grant-backed</span>
+            </div>
+            <h3>$2K Think Do Thrive winner for research matching</h3>
+            <p>Rate-my-lab marketplace built with the Burton D. Morgan Foundation + Veale Institute; surfaces mentorship style, culture, and workload across labs.</p>
+            <ul>
+              <li>Students review PIs, equipment access, and publication cadence.</li>
+              <li>Search + filters across disciplines with trust + anonymity levers.</li>
+              <li>Funds go to onboarding NYU + Case Western pilot cohorts.</li>
+            </ul>
+          </article>
+
+          <article class="project-card" data-tilt>
+            <div class="project-meta">
+              <span class="tag">RevSplit Finance</span>
+              <span>Founder</span>
+            </div>
+            <h3>Split-tracking intelligence for retail investors</h3>
+            <p>Python + Alpaca/Polygon powered feed that tracks upcoming stock splits, reverse splits, and the downstream liquidity impacts.</p>
+            <ul>
+              <li>Event calendar with alerts + brokerage-grade CSV exports.</li>
+              <li>Historical models explaining price behavior post-event.</li>
+              <li>Educational explainers to onboard newer investors.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="research" class="panel">
+        <div class="panel-heading">
+          <p class="eyebrow">Research &amp; Academic Work</p>
+          <h2>Applying AI to wireless systems, perception, and learning</h2>
+        </div>
+        <div class="research-grid">
+          <article>
+            <h3>Comprehensive FR3 Radio Propagation Modeling</h3>
+            <p>NYU Wireless &middot; Prof. Theodore S. Rappaport &middot; Nov 2023 - May 2024</p>
+            <ul>
+              <li>Executed upper-mid band campaigns (6.75 / 16.95 GHz) across 100+ TX-RX pairs with standardized capture + documentation.</li>
+              <li>Unified ~150 GB of power-delay profiles + metadata into a NYUSIM-ready dataset for global researchers.</li>
+              <li>Leading publication efforts that benchmark FR3 reliability for future 6G systems.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Material-aware 3D Scene Reconstruction for Ray Tracing</h3>
+            <p>Prof. David Fouhey &amp; Prof. Rappaport &middot; Sep 2023 - Present</p>
+            <ul>
+              <li>Reconstructed ~2,500 sqm indoor space with &lt;=10 cm geometric error and 89% material precision, improving NYURay by +18%.</li>
+              <li>Extended to 2 sq km outdoor captures using Record3D + COLMAP with plane/object segmentation.</li>
+              <li>Pipeline powers wireless ray-tracing simulations and robotics experiments.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>VIP: AI in Education &amp; OptiReality</h3>
+            <p>NYU Vertically Integrated Projects &middot; 2023 - Present</p>
+            <ul>
+              <li>Deploy AI copilots that translate lecture signals into adaptive feedback for instructors.</li>
+              <li>Prototype OptiReality overlays that merge LiDAR maps with vision-language grounding.</li>
+              <li>Coordinate cross-discipline student teams; present findings to NYU faculty sponsors.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="experience" class="panel">
+        <div class="panel-heading">
+          <p class="eyebrow">Experience</p>
+          <h2>Teaching, backend platforms, and infrastructure</h2>
+        </div>
+        <div class="timeline">
+          <article>
+            <div class="timeline-header">
+              <h3>Teaching Assistant &mdash; Introduction to ECE (ECE-1002)</h3>
+              <span>Feb 2025 - May 2025 &middot; NYU Wireless</span>
+            </div>
+            <p>Mentored 160 students through labs + office hours, authored ABET-aligned assignments, and co-wrote a new ECE/CS fundamentals text with Prof. Rappaport.</p>
+            <div class="tech-badges">
+              <span>Mentorship</span><span>Embedded labs</span><span>Curriculum design</span>
+            </div>
+          </article>
+          <article>
+            <div class="timeline-header">
+              <h3>Research Engineer &mdash; NYU Wireless</h3>
+              <span>Nov 2023 - Present &middot; NYU Wireless / NYURay</span>
+            </div>
+            <p>Led FR3 (6.75 / 16.95 GHz) campaigns, curated 150 GB of PDP data, and reconstructed 2,500 m2 indoor + 2 km2 outdoor environments with COLMAP, Record3D, and Open3D to improve NYURay accuracy by 18%.</p>
+            <div class="tech-badges">
+              <span>FR3</span><span>COLMAP</span><span>Open3D</span><span>NYUSIM</span>
+            </div>
+          </article>
+          <article>
+            <div class="timeline-header">
+              <h3>AI-Driven Backend Systems Intern &mdash; Nanjing Tech Company</h3>
+              <span>Jan 2023 - Dec 2023 &middot; Nanjing, China</span>
+            </div>
+            <p>Launched an AI Ops control plane (Java, Spring Boot) that cut down time 15%, boosted throughput 40% via multithreading + Redis caching, and trimmed latency 25% through MySQL tuning&mdash;all while holding 99.9% uptime.</p>
+            <div class="tech-badges">
+              <span>Java</span><span>Spring Boot</span><span>Redis</span><span>MySQL</span><span>Observability</span>
+            </div>
+          </article>
+          <article>
+            <div class="timeline-header">
+              <h3>Founder / Platform Engineer &mdash; CloudTune &amp; Axiom</h3>
+              <span>2024 - Present &middot; NYC</span>
+            </div>
+            <p>Building venture-scale infra as a student: compliance rails for regulated AI teams plus a multi-cloud GPU broker that ships modelformation as easily as shipping code.</p>
+            <div class="tech-badges">
+              <span>FastAPI</span><span>Terraform</span><span>AWS / GCP / Azure</span><span>React</span><span>Prometheus</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel focus">
+        <div class="panel-heading">
+          <p class="eyebrow">Focus Areas</p>
+          <h2>How I operate</h2>
+        </div>
+        <div class="focus-grid">
+          <article>
+            <h3>AI Systems</h3>
+            <p>LoRA/QLoRA, RL, vector DBs, retrieval, model evaluation, inference cost modeling.</p>
+          </article>
+          <article>
+            <h3>Distributed Infra</h3>
+            <p>Autoscaling microservices, Terraform modules, multi-cloud GPU scheduling, SOC2-lite controls.</p>
+          </article>
+          <article>
+            <h3>Wireless &amp; Sensing</h3>
+            <p>FR3 measurements, LiDAR/COLMAP recon, NYUSIM modeling, ray-tracing friendly datasets.</p>
+          </article>
+          <article>
+            <h3>Algorithmic Markets</h3>
+            <p>Market microstructure signals, RL trading agents, kill switches, observability pipelines.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="skills">
+        <div class="panel-heading">
+          <p class="eyebrow">Stacks &amp; Skills</p>
+          <h2>Full-stack founder toolchain</h2>
+        </div>
+        <div class="skills-grid">
+          <article>
+            <h3>Languages</h3>
+            <p>Python, Java, TypeScript/JavaScript, C/C++, SQL, CUDA</p>
+          </article>
+          <article>
+            <h3>AI / ML</h3>
+            <p>PyTorch, TensorFlow, RL (PPO, SAC, DQN), LoRA + QLoRA, vector databases, Hugging Face pipelines</p>
+          </article>
+          <article>
+            <h3>Cloud &amp; DevOps</h3>
+            <p>AWS (SAA-Pro + Security), GCP PDE, Azure, Terraform, Docker, Kubernetes, Redis, PostgreSQL, MySQL, Grafana, Prometheus, Cloudflare</p>
+          </article>
+          <article>
+            <h3>Systems &amp; Specialties</h3>
+            <p>Distributed systems, GPU scheduling, API design, observability, wireless communication, 3D reconstruction, algorithmic trading</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="coursework">
+        <div class="panel-heading">
+          <p class="eyebrow">Coursework</p>
+          <h2>Curriculum aligned with the work</h2>
+        </div>
+        <div class="coursework-grid">
+          <article>
+            <h3>CS &amp; Software</h3>
+            <ul class="coursework-list">
+              <li>Basic Algorithms</li>
+              <li>Operating Systems</li>
+              <li>Computer Systems Organization</li>
+              <li>Software Engineering</li>
+              <li>Data Structures &amp; OOP (Java / C++)</li>
+              <li>Computational Tools for Engineers</li>
+            </ul>
+          </article>
+          <article>
+            <h3>ML, AI &amp; Data</h3>
+            <ul class="coursework-list">
+              <li>Fundamentals of Machine Learning</li>
+              <li>Natural Language Processing</li>
+              <li>Statistical Learning Methods</li>
+              <li>Deep Learning Systems (PyTorch/TensorFlow)</li>
+              <li>Reinforcement Learning for Wireless Systems</li>
+              <li>Data Science for Engineers</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Cloud &amp; Infrastructure</h3>
+            <ul class="coursework-list">
+              <li>Distributed Systems</li>
+              <li>Database Systems (SQL/PostgreSQL/MySQL)</li>
+              <li>Cloud Computing on AWS/GCP</li>
+              <li>DevOps &amp; Infrastructure as Code</li>
+              <li>Parallel &amp; High-Performance Computing</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Wireless &amp; 3D Vision</h3>
+            <ul class="coursework-list">
+              <li>ECE Fundamentals</li>
+              <li>Signals &amp; Systems</li>
+              <li>Wireless Communications (FR1-FR3)</li>
+              <li>Electromagnetics &amp; Propagation</li>
+              <li>3D Vision &amp; Reconstruction (COLMAP / Open3D)</li>
+              <li>Ray Tracing for Wireless Systems</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Mathematics</h3>
+            <ul class="coursework-list">
+              <li>Calculus I-III</li>
+              <li>Linear Algebra</li>
+              <li>Probability &amp; Statistics</li>
+              <li>Discrete Mathematics</li>
+              <li>Optimization Methods</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="writing">
+        <div class="panel-heading">
+          <p class="eyebrow">Writing</p>
+          <h2>Deep dives, build logs, and research notes</h2>
+        </div>
+        <div class="writing-list">
+          <article>
+            <div class="writing-meta">
+              <span>Jan 2025 &middot; CloudTune Build Log</span>
+              <span>8 min read</span>
+            </div>
+            <h3><a href="posts/cloudtune.html">CloudTune: Distributed GPU Broker Playbook</a></h3>
+            <p>
+              Lessons from turning CloudTune into a one-click GPU broker: Terraform modules for AWS/GCP/Azure, FastAPI schedulers that respect spot volatility,
+              and the observability stack that keeps LoRA / QLoRA training receipts compliant.
+            </p>
+            <a class="btn ghost small" href="posts/cloudtune.html">Read essay</a>
+          </article>
+          <article>
+            <div class="writing-meta">
+              <span>Dec 2024 &middot; Systems Essay</span>
+              <span>7 min read</span>
+            </div>
+            <h3><a href="posts/axiom.html">Axiom: Compliance Rails for Fast AI Teams</a></h3>
+            <p>
+              How we designed WORM evidence stores, microservice guardrails, and binder automation so regulated AI + trading teams can ship product without waiting on
+              legacy governance vendors.
+            </p>
+            <a class="btn ghost small" href="posts/axiom.html">Read essay</a>
+          </article>
+          <article>
+            <div class="writing-meta">
+              <span>Oct 2024 &middot; Research Note</span>
+              <span>6 min read</span>
+            </div>
+            <h3><a href="posts/trading.html">Realtime Trading Engine Architecture Notes</a></h3>
+            <p>
+              A breakdown of my multi-layer Coinbase engine: order-book pressure features, RL agents (SAC/PPO), Grafana dashboards, and the kill switches that keep
+              student trading infrastructure sane.
+            </p>
+            <a class="btn ghost small" href="posts/trading.html">Read essay</a>
+          </article>
+        </div>
+        <div class="writing-cta">
+          <p>More essays + build notes live on LinkedIn.</p>
+          <a class="btn primary" href="https://www.linkedin.com/in/yanzewu/details/featured/" target="_blank" rel="noreferrer">See LinkedIn Highlights</a>
+        </div>
+      </section>
+
+      <section class="panel" id="awards">
+        <div class="panel-heading">
+          <p class="eyebrow">Certs &amp; Highlights</p>
+          <h2>Proof I obsess over infra</h2>
+        </div>
+        <div class="awards-grid">
+          <article>
+            <h3>Certifications</h3>
+            <ul>
+              <li>AWS Solutions Architect &mdash; Professional &amp; Associate</li>
+              <li>AWS Security &mdash; Specialty</li>
+              <li>Google Professional Data Engineer</li>
+              <li>Oracle Java SE 11 Developer</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Programs &amp; Activities</h3>
+            <ul>
+              <li>NYU VIP: OptiReality &middot; AI in Education &middot; FAMS</li>
+              <li>NYU Wireless Research Group</li>
+              <li>Google + NYU hackathons &amp; accelerator programs</li>
+              <li>Leslie eLab / Startup Sprint initiatives</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Grants &amp; Recognition</h3>
+            <ul>
+              <li>Think Do Thrive Grant - $2,000 for LabScoutr</li>
+              <li>NYU Wireless Research recognition for FR3 + NYURay work</li>
+              <li>NYU Greene / SIM allocations for FR3 + trading workloads</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="panel contact">
+        <div class="panel-heading">
+          <p class="eyebrow">Contact</p>
+          <h2>Let's build something audacious</h2>
+        </div>
+        <div class="contact-grid">
+          <div>
+            <p>I'm always down to jam on ML infrastructure, GPU scheduling, wireless research, or trading systems. Reach out for internships, collabs, or startup sprints.</p>
+            <div class="contact-links">
+              <a href="mailto:yw7566@nyu.edu">yw7566@nyu.edu</a>
+              <a href="https://www.linkedin.com/in/yanzewu" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="https://github.com/lljw9999" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="tel:+13322802091">+1 (332) 280-2091</a>
+            </div>
+          </div>
+          <form class="contact-form" netlify>
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" placeholder="Ada Lovelace" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" placeholder="you@company.com" required />
+            </label>
+            <label>
+              <span>How can I help?</span>
+              <textarea name="message" rows="4" placeholder="Let's collaborate on..." required></textarea>
+            </label>
+            <button type="submit" class="btn primary">Send it</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; <span id="year"></span> Yanze (David) Wu &middot; Built with pure HTML/CSS/JS + lots of ambition.</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
